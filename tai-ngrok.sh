@@ -18,8 +18,17 @@ case "$ARCH" in
 esac
 echo "CPU: $ARCH -> $A"
 
+# Link dung cua ngrok v3 (kenh bNyj1mQVY4c, theo docs ngrok.com + huong dan Termux).
+# Ban v1.0/v1.1 dung nham kenh bNyjncSKQh7 nen toan HTTP 404 - da sua o day.
+if [ "$A" = "arm64" ]; then
+  URLS="https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm64.tgz https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm.tgz"
+elif [ "$A" = "arm" ]; then
+  URLS="https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-arm.tgz"
+else
+  URLS="https://bin.equinox.io/c/bNyj1mQVY4c/ngrok-v3-stable-linux-${A}.tgz"
+fi
 OK=0; URL_OK=""
-for URL in "https://bin.equinox.io/c/bNyjncSKQh7/ngrok-v3-stable-linux-${A}.tgz" "https://bin.equinox.io/c/bNyjncSKQh7/ngrok-v3-stable-linux-${A}.zip"; do
+for URL in $URLS; do
   echo "Thu: $URL"
   HTTP_CODE="$(curl -L -s -o "$TMPDIR/ngrok-dl" -w '%{http_code}' --max-time 60 "$URL" 2>/dev/null)"
   echo "  -> HTTP ${HTTP_CODE:-000}"
@@ -31,7 +40,7 @@ done
 if [ "$OK" != "1" ]; then
   echo ""
   echo "Khong tai duoc ngrok tu link nao."
-  echo "- Neu toan HTTP 404: CPU $ARCH khong co ban ngrok chinh thuc (may 32-bit ARM thuong khong co) -> quay lai ban Pinggy."
+  echo "- Neu toan HTTP 404: link tren may chu ngrok doi hoac CPU $ARCH khong co ban chinh thuc -> quay lai ban Pinggy."
   echo "- Neu toan HTTP 000: mang khong noi duoc bin.equinox.io -> doi sang WiFi roi chay lai bash tai-ngrok.sh,"
   echo "  hoac tai file tren may tinh (link o tren) roi chep file ngrok vao thu muc bin/, chay: chmod +x bin/ngrok"
   exit 1

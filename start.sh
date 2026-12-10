@@ -16,7 +16,7 @@ rm -f logs/stop
 # Chua co bin/ngrok thi dung ngay, khoi cho 30 giay vo ich (install.sh tai khong duoc la loi thuong gap).
 if [ ! -x bin/ngrok ]; then
   echo "Chua co bin/ngrok (install.sh tai khong duoc) - chay: bash tai-ngrok.sh"
-  echo "No se in ro ma loi HTTP tung link: 404 la sai CPU, 000 la mang khong noi duoc."
+  echo "No se in ro ma loi HTTP tung link: 404 la link khong co, 000 la mang khong noi duoc."
   exit 1
 fi
 
