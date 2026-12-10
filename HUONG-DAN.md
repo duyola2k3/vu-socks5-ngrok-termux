@@ -191,6 +191,13 @@ bash start.sh >> logs/boot.log 2>&1 &
 
 ## Lỗi thường gặp
 
+- `install.sh` báo `khong tai duoc ngrok` → file ngrok chưa tải về nên `start.sh` sẽ dừng ngay, không chờ 30 giây nữa. Chạy riêng lệnh tải để xem rõ lỗi:
+
+```bash
+bash tai-ngrok.sh
+```
+
+Nó in mã HTTP từng link: **404** là CPU của máy không có bản ngrok chính thức (máy 32-bit ARM thường không có — khi đó quay lại bản Pinggy); **000** là mạng không nối được tới `bin.equinox.io` (đổi sang WiFi rồi chạy lại, hoặc tải file trên máy tính rồi chép file `ngrok` vào thư mục `bin/`, chạy `chmod +x bin/ngrok`).
 - Ngrok báo lỗi về thẻ/quyền khi mở TCP tunnel → tài khoản Free chưa có thẻ thanh toán đã lưu. Thêm thẻ hợp lệ vào ngrok (Billing → Payment details) rồi chạy lại, hoặc quay lại bản Pinggy không cần thẻ.
 - Chưa thấy địa chỉ, log ngrok báo lỗi authtoken → token sai hoặc chưa điền `NGROK_AUTHTOKEN` trong `config.env`. Copy lại token ở dashboard ngrok.com.
 - `bin/ngrok` báo `unexpected e_type` → binary ngrok không phải PIE, không chạy được trên Android. Quay lại bản Pinggy.

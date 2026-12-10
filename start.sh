@@ -13,6 +13,13 @@ ROTATE_MINUTES="${ROTATE_MINUTES:-5}"
 mkdir -p bin logs
 rm -f logs/stop
 
+# Chua co bin/ngrok thi dung ngay, khoi cho 30 giay vo ich (install.sh tai khong duoc la loi thuong gap).
+if [ ! -x bin/ngrok ]; then
+  echo "Chua co bin/ngrok (install.sh tai khong duoc) - chay: bash tai-ngrok.sh"
+  echo "No se in ro ma loi HTTP tung link: 404 la sai CPU, 000 la mang khong noi duoc."
+  exit 1
+fi
+
 # Giu may khong ngu / khong giet tien trinh nen
 command -v termux-wake-lock >/dev/null 2>&1 && termux-wake-lock || true
 

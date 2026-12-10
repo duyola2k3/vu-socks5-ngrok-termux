@@ -34,23 +34,7 @@ python3 -m py_compile socks5.py kiem-tra-local.py && echo "socks5.py: OK"
 
 echo "== 3. Tai ngrok (ban v3, linux $A) =="
 if [ ! -x bin/ngrok ]; then
-  NGROK_URL="https://bin.equinox.io/c/bNyjncSKQh7/ngrok-v3-stable-linux-${A}.tgz"
-  echo "Tai: $NGROK_URL"
-  if curl -fsSL "$NGROK_URL" -o "$TMPDIR/ngrok.tgz"; then
-    tar -xzf "$TMPDIR/ngrok.tgz" -C bin ngrok
-    chmod +x bin/ngrok
-  else
-    echo "CANH BAO: khong tai duoc ngrok. Kiem tra mang roi chay lai bash install.sh"
-  fi
-fi
-if [ -x bin/ngrok ]; then
-  if ./bin/ngrok version 2>&1 | head -2; then
-    echo "ngrok: OK - chay duoc tren dien thoai nay"
-  else
-    echo "CANH BAO: file bin/ngrok chay khong duoc tren Android (co the la loi 'unexpected e_type' giong gost truoc day:"
-    echo "binary khong phai PIE). Xoa file va dung lai o Pinggy, hoac chay ngrok tren may tinh/VPS thay vi dien thoai."
-    rm -f bin/ngrok
-  fi
+  bash tai-ngrok.sh || echo "CANH BAO: chua tai duoc ngrok - chay lai: bash tai-ngrok.sh (no in ro ma loi HTTP tung link)"
 fi
 
 [ -f config.env ] || cp config.env.example config.env
